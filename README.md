@@ -84,3 +84,40 @@ Run only the registration spec:
 ```bash
 npm run cy:run -- --spec cypress/e2e/retailrise_registration.cy.js
 ```
+
+### RetailRise Standard plan signup flow
+
+The Standard plan signup spec is located at
+`cypress/e2e/retailrise_standard_plan_signup.cy.js`. It opens the RetailRise
+website, clicks **Get started**, selects the **Standard** plan, clicks
+**Get started free**, opens **Create an account**, verifies NIN, and fills the
+registration form through password confirmation.
+
+Configure the test data in `cypress.env.json`:
+
+```json
+{
+  "RETAILRISE_START_URL": "https://retailrise.africa",
+  "SIGNUP_NIN": "12345678901",
+  "SIGNUP_FIRST_NAME": "RetailRise",
+  "SIGNUP_LAST_NAME": "Tester",
+  "SIGNUP_EMAIL": "retailrise.standard@example.com",
+  "SIGNUP_PHONE": "08012345678",
+  "SIGNUP_ALTERNATE_PHONE": "08087654321",
+  "SIGNUP_COMPANY_NAME": "RetailRise Standard Test",
+  "SIGNUP_TIN": "12345678-0001",
+  "SIGNUP_BUILDING_NUMBER": "12",
+  "SIGNUP_STREET_ADDRESS": "Test Street",
+  "SIGNUP_CITY": "Ikeja",
+  "SIGNUP_COUNTRY": "Nigeria",
+  "SIGNUP_STATE": "Lagos",
+  "SIGNUP_POSTAL_CODE": "100001",
+  "SIGNUP_PASSWORD": "RetailRiseStandard123!"
+}
+```
+
+Run only the Standard plan signup spec:
+
+```bash
+npm run cy:run -- --spec cypress/e2e/retailrise_standard_plan_signup.cy.js
+```
