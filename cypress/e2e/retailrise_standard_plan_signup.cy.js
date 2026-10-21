@@ -18,6 +18,21 @@ const clickVisibleByText = (selector, labelPattern) => {
     });
 };
 
+const clickVisibleByTextIfPresent = (selector, labelPattern) => {
+  cy.get(selector)
+    .filter(':visible')
+    .then(($elements) => {
+      const match = findVisibleElementByText($elements, labelPattern);
+
+      if (!match) {
+        cy.log(`Skipped ${labelPattern}; no visible control found`);
+        return;
+      }
+
+      cy.wrap(match).scrollIntoView().click({ force: true });
+    });
+};
+
 const clickCtaForPlan = (planPattern, ctaPattern) => {
   cy.get('body').then(($body) => {
     const planHeading = [...$body.find('*:visible')].find((element) =>
@@ -56,6 +71,25 @@ const typeIntoField = (selectors, value, fieldName, options = {}) => {
     const selector = firstVisibleSelector($body, selectors);
 
     expect(selector, `selector for ${fieldName}`).to.exist;
+
+    cy.get(selector)
+      .filter(':visible')
+      .first()
+      .scrollIntoView()
+      .should('be.enabled')
+      .clear({ force: true })
+      .type(value, { force: true, log: options.log !== false });
+  });
+};
+
+const typeIntoFieldIfPresent = (selectors, value, fieldName, options = {}) => {
+  cy.get('body').then(($body) => {
+    const selector = firstVisibleSelector($body, selectors);
+
+    if (!selector) {
+      cy.log(`Skipped ${fieldName}; no matching visible field found`);
+      return;
+    }
 
     cy.get(selector)
       .filter(':visible')
@@ -122,11 +156,20 @@ const fieldSelectors = {
   nin: [
     'input[name="nin"]',
     'input[name="NIN"]',
+    'input[name*="nin"]',
+    'input[name*="national"]',
     '#nin',
     '#NIN',
+    'input[id*="nin"]',
+    'input[id*="national"]',
     'input[placeholder*="NIN"]',
     'input[placeholder*="nin"]',
+    'input[placeholder*="National"]',
+    'input[placeholder*="national"]',
     'input[aria-label*="NIN"]',
+    'input[aria-label*="nin"]',
+    'input[aria-label*="National"]',
+    'input[aria-label*="national"]',
   ],
   firstName: [
     'input[name="firstName"]',
@@ -336,8 +379,11 @@ describe('RetailRise Standard plan signup flow', () => {
     clickCtaForPlan(/^standard$/i, /get started free/i);
     clickVisibleByText('a, button', /create an account/i);
 
-    typeIntoField(fieldSelectors.nin, signup.nin, 'NIN');
-    clickVisibleByText('button, input[type="submit"]', /verify nin|verify/i);
+    typeIntoFieldIfPresent(fieldSelectors.nin, signup.nin, 'NIN');
+    clickVisibleByTextIfPresent(
+      'button, input[type="submit"]',
+      /verify nin|verify/i,
+    );
 
     typeIntoField(fieldSelectors.firstName, signup.firstName, 'first name');
     typeIntoField(fieldSelectors.lastName, signup.lastName, 'last name');

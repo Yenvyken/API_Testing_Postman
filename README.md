@@ -90,8 +90,8 @@ npm run cy:run -- --spec cypress/e2e/retailrise_registration.cy.js
 The Standard plan signup spec is located at
 `cypress/e2e/retailrise_standard_plan_signup.cy.js`. It opens the RetailRise
 website, clicks **Get started**, selects the **Standard** plan, clicks
-**Get started free**, opens **Create an account**, verifies NIN, and fills the
-registration form through password confirmation.
+**Get started free**, opens **Create an account**, verifies NIN when that step is
+present, and fills the registration form through password confirmation.
 
 Configure the test data in `cypress.env.json`:
 
